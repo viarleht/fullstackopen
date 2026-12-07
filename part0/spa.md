@@ -9,11 +9,18 @@ sequenceDiagram
     server-->>browser: HTML doc
     deactivate server
 
-    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/spa
+    Note right of browser: HTML doc gets spa.js
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/spa.js
     activate server
-    server-->>browser: HTML doc
+    server-->>browser: .js
     deactivate server
+    
+    Note right of browser: Fetch data.json
 
-
-    Note right of browser: Sends new note as json w/ content + timestamp
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/data.json
+    activate server
+    server-->>browser: data as .json
+    deactivate server
+   
 ```
